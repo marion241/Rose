@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Rose - Reine des Fleurs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f3f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, #e91e63, #ff4081);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: #d81b60;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            display: block;
+        }
+        
+        nav a:hover {
+            color: #ffccd5;
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            margin-bottom: 3rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #d81b60;
+            margin: 3rem 0 2rem;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: #ff4081;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            flex: 1;
+            min-width: 300px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card h3 {
+            color: #d81b60;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .card p {
+            margin-bottom: 1rem;
+        }
+        
+        .rose-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .type-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .type-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transform: scale(1.03);
+        }
+        
+        .type-icon {
+            font-size: 2.5rem;
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+        
+        .type-card h4 {
+            color: #d81b60;
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+        
+        .symbolism {
+            background-color: #fff5f7;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            border-left: 5px solid #ff4081;
+        }
+        
+        .symbolism h3 {
+            color: #d81b60;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .symbolism ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .symbolism li {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        footer {
+            background: linear-gradient(to right, #d81b60, #e91e63);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .social-icons {
+            margin: 1.5rem 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: #ffccd5;
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">🌹</div>
+            <h1>La Rose - Reine des Fleurs</h1>
+            <p class="subtitle">Découvrez la beauté, l'histoire et le symbolisme de la fleur la plus célèbre au monde</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#histoire"><i class="fas fa-history"></i> Histoire</a></li>
+                <li><a href="#varietes"><i class="fas fa-seedling"></i> Variétés</a></li>
+                <li><a href="#symbolique"><i class="fas fa-heart"></i> Symbolique</a></li>
+                <li><a href="#conseils"><i class="fas fa-leaf"></i> Conseils</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="container">
+            <h2>La Perfection Florale</h2>
+            <p>Depuis des millénaires, la rose fascine par sa beauté, son parfum et son élégance. Symbole d'amour et de passion, elle occupe une place unique dans l'histoire et la culture.</p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <h2 class="section-title" id="histoire">Histoire de la Rose</h2>
+        <div class="content">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rose antique" class="card-img">
+                <div class="card-content">
+                    <h3>Origines Antiques</h3>
+                    <p>Les premières roses sont apparues il y a plus de 35 millions d'années. Cultivée depuis plus de 5000 ans, la rose était déjà appréciée dans les civilisations anciennes comme la Chine, la Perse et l'Égypte.</p>
+                    <p>Les Romains l'utilisaient lors de festins, où des pétales de roses étaient jetés sur les convives. Cléopâtre aurait rempli son palais de pétales de roses lorsqu'elle reçut Marc Antoine.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jardin de roses" class="card-img">
+                <div class="card-content">
+                    <h3>La Rose à Travers les Siècles</h3>
+                    <p>Au Moyen Âge, les roses étaient cultivées dans les monastères pour leurs vertus médicinales. La guerre des Roses en Angleterre (1455-1485) a opposé la maison d'York (rose blanche) à la maison de Lancaster (rose rouge).</p>
+                    <p>Au 18ème siècle, les roses chinoises arrivèrent en Europe, révolutionnant l'hybridation et donnant naissance aux roses modernes que nous connaissons aujourd'hui.</p>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="varietes">Principales Variétés</h2>
+        <div class="rose-types">
+            <div class="type-card">
+                <div class="type-icon">🌹</div>
+                <h4>Roses Thé</h4>
+                <p>Les roses les plus populaires, issues d'un croisement entre roses européennes et chinoises. Connues pour leur forme élégante et leur floraison répétée.</p>
+            </div>
+            
+            <div class="type-card">
+                <div class="type-icon">🌷</div>
+                <h4>Roses Anglaises</h4>
+                <p>Créées par David Austin, elles combinent la forme des roses anciennes avec la floraison répétée et la palette de couleurs des roses modernes.</p>
+            </div>
+            
+            <div class="type-card">
+                <div class="type-icon">🌸</div>
+                <h4>Roses Anciennes</h4>
+                <p>Variétés existant avant 1867, souvent très parfumées, avec une floraison unique mais abondante. Incluent les galliques, les damas et les albas.</p>
+            </div>
+            
+            <div class="type-card">
+                <div class="type-icon">💮</div>
+                <h4>Rosiers Grimpants</h4>
+                <p>Parfaits pour habiller murs, pergolas et clôtures. Leurs longues tiges flexibles peuvent atteindre plusieurs mètres de hauteur.</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="symbolique">Symbolique des Roses</h2>
+        <div class="symbolism">
+            <h3>La Langage des Roses</h3>
+            <p>Depuis l'époque victorienne, chaque couleur de rose exprime un sentiment particulier :</p>
+            <ul>
+                <li><strong>Rose rouge</strong> : Amour, passion, respect</li>
+                <li><strong>Rose blanche</strong> : Pureté, innocence, spiritualité</li>
+                <li><strong>Rose jaune</strong> : Amitié, joie, jalousie</li>
+                <li><strong>Rose rose</strong> : Gratitude, admiration, douceur</li>
+                <li><strong>Rose orange</strong> : Enthousiasme, désir, fascination</li>
+                <li><strong>Rose lavande</strong> : Coup de foudre, enchantement</li>
+            </ul>
+            <p>Le nombre de roses offertes a également une signification : une rose signifie "coup de foudre", douze roses expriment un amour durable, et cinquante roses symbolisent un amour sans limite.</p>
+        </div>
+        
+        <h2 class="section-title" id="conseils">Conseils de Culture</h2>
+        <div class="content">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1582791694770-cbdc9dda3387?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Plantation de roses" class="card-img">
+                <div class="card-content">
+                    <h3>Plantation et Entretien</h3>
+                    <p>Les rosiers préfèrent un emplacement ensoleillé (au moins 6 heures de soleil par jour) et un sol bien drainé, riche en matière organique.</p>
+                    <p>Plantez à l'automne ou au printemps, en espaçant les plants selon leur variété. Arrosez régulièrement, surtout la première année, en évitant de mouiller le feuillage.</p>
+                    <p>Taillez au début du printemps pour encourager une floraison abondante et supprimez les fleurs fanées pour prolonger la floraison.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1559561735-0232c8a2d2a2?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80" alt="Soin des roses" class="card-img">
+                <div class="card-content">
+                    <h3>Protection et Soins</h3>
+                    <p>Surveillez les maladies courantes comme l'oïdium, les taches noires et la rouille. Traitez préventivement avec des fongicides naturels comme le bicarbonate de soude.</p>
+                    <p>Pour lutter contre les pucerons, utilisez du savon noir dilué ou introduisez des coccinelles, leurs prédateurs naturels.</p>
+                    <p>En hiver, protégez la base des rosiers avec un paillis pour les isoler du froid. Pour les variétés sensibles, utilisez un voile d'hivernage.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>🌹 La Rose Éternelle 🌹</h3>
+                <p>"La rose est sans pourquoi, elle fleurit parce qu'elle fleurit,<br>Elle ne se soucie pas d'elle-même, ne demande pas si on la voit." - Angelus Silesius</p>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+                
+                <p>&copy; 2023 Site sur la Rose - Tous droits réservés | Inspiré par la beauté de la nature</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling pour la navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Animation des cartes au défilement
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Appliquer l'animation aux cartes
+        document.querySelectorAll('.card, .type-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
